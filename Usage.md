@@ -8,9 +8,46 @@ In order to run the tool, the scripts should be executed with the following orde
 
 ### 1. Data Integration
 
-For the Data Integration part, all datasets are separated into two folders, ```freq``` and ```counts``` (the user is able to define different folder names), based on the information they are carrying (frequency or score count values). Example of a frequency table can be found [here](https://github.com/nikopech/InterTADs/blob/master/Datasets/freq/sample_mutation_data.txt) and of a count table [here](https://github.com/nikopech/InterTADs/blob/master/Datasets/counts/sample_expr_data.txt).
+For the Data Integration part, all datasets are separated into two folders, ```freq``` and ```counts``` (the user is able to define different folder names), based on the information they are carrying (frequency or score count values). Each file should contain four major columns (_INDEX, CHROMOSOME, START POSITION, END POSITION_) followed by the data. 
 
-The two folders are placed into a directory, along with a meta data file which provides information about the mapping between the columns for each dataset. For more details regarding the structure of this file please see [here](https://github.com/nikopech/InterTADs/blob/master/Datasets/meta-data.csv).
+An example of a frequency table can be found below: 
+
+```
+        ID chromosome_name start_position end_position S6_GR-10824 S8_GR-1615 S8_GR-7341 D S6_GR-3810 S6_GR-6296 D S6_GR-9320 S8_GR-2980 D S8_GR-1114 S6_GR-7150
+cg13869341               1          15864        15865  0.83029719 0.87924895   0.76518576 0.74811852   0.77672951 0.79969665   0.82446763 0.77489221 0.84642477
+cg14008030               1          18826        18827  0.46587484 0.36375759   0.42892993 0.43966841   0.34872824 0.44089334   0.42953261 0.37386713 0.52129949
+cg12045430               1          29406        29407  0.06704503 0.06174565   0.05452966 0.05422707   0.06373271 0.05207358   0.06518455 0.03379153 0.07121873
+cg20826792               1          29424        29425  0.19085259 0.13481677   0.16600570 0.18401117   0.15711119 0.18683240   0.13360431 0.12754390 0.26688323
+cg00381604               1          29434        29435  0.05333948 0.03570165   0.04609482 0.05332919   0.04466450 0.04220193   0.05977976 0.02439079 0.02971444
+cg20253340               1          68848        68849  0.51558781 0.56116867   0.45075386 0.27855765   0.49120712 0.45580421   0.59264789 0.44046663 0.56385297
+```
+and an example of a count table:
+
+```
+        LOC Chromosome  Start    End gene.features.locus                     Genes        S1        S2        S8        S9       S11        S4        S5        S6        S7       S10       S12 V7
+XLOC_000001       chr1  11873  29370    chr1:11873-29370                   DDX11L1 0.1677510 0.1999510 0.0779174 0.1908730 0.0773154 0.1045200 0.0488422 0.0840655 0.0383534 0.1518370 0.0836381  +
+XLOC_000002       chr1  11873  29370    chr1:11873-29370                    WASH7P 0.0000000 1.1977200 0.7615410 0.8504720 1.2126800 3.2438200 0.0722865 0.6610380 0.8709270 0.5822600 1.2383400  +
+XLOC_000003       chr1  30365  30503    chr1:30365-30503                MIR1302-10 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000  +
+XLOC_000004       chr1  69090  70008    chr1:69090-70008                     OR4F5 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000  +
+XLOC_000005       chr1 323891 328581  chr1:323891-328581 LOC100132062,LOC100133331 0.0363166 0.0449181 0.0000000 0.0583464 0.0861039 0.0201765 0.0000000 0.0377682 0.1620190 0.0643269 0.0000000  +
+XLOC_000006       chr1 367658 368597  chr1:367658-368597                    OR4F16 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000 0.0000000  +
+```
+
+The two folders are placed into a directory, along with a meta data file which provides information about the mapping between the columns for each dataset. 
+For more details regarding the structure of this file please see [here](https://github.com/nikopech/InterTADs/blob/master/Datasets/meta-data.csv) or:
+
+```
+ sample_methylation_data sample_expr_data sample_mutation_data groups newNames
+             S6_GR-10824              S10            10824_S10    ss6      S10
+              S8_GR-1615              S11              6242_S6    ss8      S11
+            S8_GR-7341 D               S2             7341R_S2    ss8       S2
+              S6_GR-3810               S5              4229_S5    ss6       S5
+            S6_GR-6296 D               S7             6296R_S7    ss6       S7
+              S6_GR-9320              S12              9577_S7    ss6      S12
+            S8_GR-2980 D               S9             2980R_S9    ss8       S9
+              S8_GR-1114               S1              5452_S1    ss8       S1
+              S6_GR-7150               S6              7150_S6    ss6       S6
+```
 
 Moreover, the user can choose a folder name for the output table and a option about the Human Genome that is being used (accepted values are [`hg19`](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.13/) or [`hg38`](https://www.ncbi.nlm.nih.gov/assembly/GCF_000001405.39)). 
 
@@ -60,3 +97,4 @@ For the visualization of the results, the paths to input and output data need to
 ```
 source("Visualization.R")
 ```
+***
