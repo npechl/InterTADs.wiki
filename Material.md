@@ -1,0 +1,1 @@
+The proposed method was evaluated on data from Chronic lymphocytic leukemia (DNA methylation and expression values). The datasets have been deposited in the [ArrayExpress](www.ebi.ac.uk/arrayexpress) database at EMBL‐EBI under the accession numbers E‐MTAB‐6955 and E‐MTAB‐6962, respectively.
