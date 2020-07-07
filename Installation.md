@@ -1,5 +1,3 @@
-## Installation
-
 You can simply clone the repository by using [git](https://git-scm.com/):
 
 ```
