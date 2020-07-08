@@ -143,6 +143,8 @@ The full of inputs for the script is the following:
 * `my_colors`: Colors for printing images
 * `my_cex`: Sizes for printing images
 
+Once every input is provided, you can run the script by:
+
 ```
 source("Visualization.R")
 ```
