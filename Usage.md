@@ -8,7 +8,7 @@ In order to run the tool, the scripts should be executed with the following orde
 
 ### 1. Data Integration
 
-For the Data Integration part, all omics datasets are separated into two folders, ```freq``` and ```counts``` (the user is able to define different folder names), based on the information they are carrying (frequency or score count values). Each file should contain four major columns (_INDEX, CHROMOSOME, START POSITION, END POSITION_) followed by the data. 
+For the Data Integration part, all omics datasets are separated into two folders, ```freq``` and ```counts``` (the user is able to define different folder names), based on the information they are carrying (frequency or score count values). Each file should contain four major columns (_INDEX, CHROMOSOME, START POSITION ON CHROMOSOME, END POSITION ON CHROMOSOME_) followed by the data. 
 
 An example of a frequency table can be found below: 
 
