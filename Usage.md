@@ -135,13 +135,13 @@ For the visualization of the results, the paths to input meta data file and outp
 
 The full of inputs for the script is the following:
 
-`dir_name`: Directory of input datasets
-`tad_folder`: Folder name for reading InterTADs output tables
-`meta`: meta-data file name used
-`image_folder_name`: Directory name of output visualizations
-`diff_col`: Group column to compare
-`my_colors`: Colors for printing images
-`my_cex`: Sizes for printing images
+* `dir_name`: Directory of input datasets
+* `tad_folder`: Folder name for reading InterTADs output tables
+* `meta`: meta-data file name used
+* `image_folder_name`: Directory name of output visualizations
+* `diff_col`: Group column to compare
+* `my_colors`: Colors for printing images
+* `my_cex`: Sizes for printing images
 
 ```
 source("Visualization.R")
